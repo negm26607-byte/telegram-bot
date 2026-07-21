@@ -1,0 +1,41 @@
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+TOKEN ="8891628455:AAGp60KouMMAOcWJErUyDfhi6UoSnXDY6js"
+
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    keyboard = [
+        [InlineKeyboardButton("📌 المساعدة", callback_data="help")],
+        [InlineKeyboardButton("ℹ️ عن البوت", callback_data="about")]
+    ]
+
+    reply_markup = InlineKeyboardMarkup(keyboard)
+
+    await update.message.reply_text(
+        "أهلاً بيك 👋\nاختار من القائمة:",
+        reply_markup=reply_markup
+    )
+
+
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "📋 الأوامر:\n/start تشغيل البوت\n/help المساعدة"
+    )
+
+
+async def about(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🤖 بوت تيليجرام معمول بـ Python"
+    )
+
+
+app = Application.builder().token(TOKEN).build()
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("help", help_command))
+app.add_handler(CommandHandler("about", about))
+
+print("Bot is running...")
+app.run_polling()
+	
